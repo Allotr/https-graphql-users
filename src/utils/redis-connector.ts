@@ -27,8 +27,8 @@ let getRedisConnection = (): { pubsub: RedisPubSub, connection: Redis.Redis } =>
             pubsub: new RedisPubSub({
                 messageEventName: 'messageBuffer',
                 pmessageEventName: 'pmessageBuffer',
-                publisher: new Redis.default(options),
-                subscriber: new Redis.default(options)
+                publisher: new Redis.default(options) as any,
+                subscriber: new Redis.default(options) as any
             }), 
             connection: new Redis.default(options)
         };

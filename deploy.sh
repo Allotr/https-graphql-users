@@ -1,4 +1,6 @@
 #!/bin/bash
-rm -rf ./template
-faas-cli template pull https://github.com/rafaelpernil2/openfaas-template-node-typescript-uwebsockets
-faas-cli deploy -f ./https-graphql-users.yml
+kubectl apply -f ./artifacts/deployment.yaml
+kubectl apply -f ./artifacts/service.yaml
+
+kubectl scale --replicas=0 deployment https-graphql-users -n allotr
+kubectl scale --replicas=1 deployment https-graphql-users -n allotr
